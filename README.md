@@ -20,7 +20,7 @@ Export level parameters will take precedence over font level parameters.
 The functionality of Corretto is based on plugins. Corretto comes with a
 number of built-in plugins. You can configure which of those are called, and
 in which order, in a YAML configuration file located at
-`~/Library/Application Support/Glyphs 3/global.correttoconfig.yaml`:
+`~/Library/Application Support/Glyphs 4/global.correttoconfig.yaml`:
 
 ```yaml
 corretto:
