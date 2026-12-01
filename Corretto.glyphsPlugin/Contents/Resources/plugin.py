@@ -1,29 +1,30 @@
-from __future__ import annotations
-
 from pathlib import Path
 from sys import path, version_info
 
-py_ok = False
-if version_info.major == 3:
-    if version_info.minor in (10, 11, 12, 13, 14):
-        cor_path = Path(__file__).parent / f"corretto3{version_info.minor}.zip"
-        if cor_path.exists():
-            path.append(str(cor_path))
-            py_ok = True
+is_dev_mode_path = Path(__file__).parent / "dev-mode.txt"
 
-if not py_ok:
-    from GlyphsApp import Message
+if not is_dev_mode_path.exists():
+    py_ok = False
+    if version_info.major == 3:  # noqa: UP036
+        if version_info.minor in (11, 12, 13, 14, 15):
+            cor_path = Path(__file__).parent / f"corretto3{version_info.minor}.zip"
+            if cor_path.exists():
+                path.append(str(cor_path))
+                py_ok = True
 
-    Message(
-        f"Python version {version_info.major}.{version_info.minor} "
-        "is not supported by Corretto."
-    )
+    if not py_ok:
+        from GlyphsApp import Message
 
-import objc  # noqa: E402
-from GlyphsApp import Glyphs  # noqa: E402
-from GlyphsApp.plugins import GeneralPlugin  # noqa: E402
+        Message(
+            f"Python version {version_info.major}.{version_info.minor} "
+            "is not supported by Corretto."
+        )
 
-from corretto import Corretto  # noqa: E402
+import objc
+from GlyphsApp import Glyphs
+from GlyphsApp.plugins import GeneralPlugin
+
+from corretto import Corretto
 
 
 class CorrettoPlugin(GeneralPlugin):
